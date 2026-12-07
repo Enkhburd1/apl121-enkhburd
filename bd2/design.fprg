@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="2.18">
+  <function name="Main" type="None" variable="">
+    <parameters />
+    <body>
+      <declare name="choice, pos" type="Integer" array="False" size="" />
+      <declare name="plates" type="String" array="True" size="2" />
+      <declare name="key" type="String" array="False" size="" />
+      <assign variable="plates[0]" expression="&quot;1234UBA&quot;" />
+      <assign variable="plates[1]" expression="&quot;5678ABC&quot;" />
+      <assign variable="choice" expression="-1" />
+      <while expression="choice != 0">
+        <output expression="&quot;0 Exit | 1 Check in | 2 Check out | 3 Active | 4 Search | 5 Sort | 6 Revenue&quot;" newline="True" />
+        <input variable="choice" />
+        <if expression="choice = 0">
+          <then>
+            <output expression="&quot;Save records and exit&quot;" newline="True" />
+          </then>
+          <else>
+            <if expression="choice = 1">
+              <then>
+                <output expression="&quot;Record plate, date and entry&quot;" newline="True" />
+              </then>
+              <else>
+                <if expression="choice = 2">
+                  <then>
+                    <output expression="&quot;Find active visit and calculate fee&quot;" newline="True" />
+                  </then>
+                  <else>
+                    <if expression="choice = 3">
+                      <then>
+                        <output expression="&quot;Display active visits&quot;" newline="True" />
+                      </then>
+                      <else>
+                        <if expression="choice = 4">
+                          <then>
+                            <output expression="&quot;Search sample plate&quot;" newline="True" />
+                            <input variable="key" />
+                            <assign variable="pos" expression="FindPlate(plates, 2, key)" />
+                            <output expression="pos" newline="True" />
+                          </then>
+                          <else>
+                            <if expression="choice = 5">
+                              <then>
+                                <output expression="&quot;Display visits sorted by plate&quot;" newline="True" />
+                              </then>
+                              <else>
+                                <if expression="choice = 6">
+                                  <then>
+                                    <output expression="&quot;Sum fees for selected date&quot;" newline="True" />
+                                  </then>
+                                  <else>
+                                    <output expression="&quot;Invalid choice&quot;" newline="True" />
+                                  </else>
+                                </if>
+                              </else>
+                            </if>
+                          </else>
+                        </if>
+                      </else>
+                    </if>
+                  </else>
+                </if>
+              </else>
+            </if>
+          </else>
+        </if>
+      </while>
+    </body>
+  </function>
+  <function name="FindPlate" type="Integer" variable="result">
+    <parameters>
+      <parameter name="plates" type="String" array="True" />
+      <parameter name="n" type="Integer" array="False" />
+      <parameter name="key" type="String" array="False" />
+    </parameters>
+    <body>
+      <declare name="i, result" type="Integer" array="False" size="" />
+      <assign variable="i" expression="0" />
+      <assign variable="result" expression="-1" />
+      <while expression="i &lt; n and result = -1">
+        <if expression="plates[i] = key">
+          <then>
+            <assign variable="result" expression="i" />
+          </then>
+          <else />
+        </if>
+        <assign variable="i" expression="i + 1" />
+      </while>
+    </body>
+  </function>
+</flowgorithm>
